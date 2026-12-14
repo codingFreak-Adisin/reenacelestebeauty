@@ -77,7 +77,7 @@ document.querySelectorAll('.faq-item button').forEach((button) => {
 const WHATSAPP_NUMBER = '919371555393';
 const form = document.querySelector('.enquiry-form');
 const toast = document.querySelector('.toast');
-form.addEventListener('submit', async (event) => {
+form?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const date = data.get('date')
@@ -104,7 +104,7 @@ form.addEventListener('submit', async (event) => {
 });
 
 const heroVisual = document.querySelector('.hero-visual');
-if (window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+if (heroVisual && window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
   heroVisual.addEventListener('pointermove', (event) => {
     const rect = heroVisual.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
